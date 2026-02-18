@@ -1,0 +1,181 @@
+﻿<Window x:Class="Wpf_miniwebshop_KAJ.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Wpf_miniwebshop_KAJ"
+        mc:Ignorable="d"
+        Title="MiniWebShop" Height="600" Width="1050" WindowStartupLocation="CenterScreen" Icon="users.ico" BorderBrush="LightGray" BorderThickness="5">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Border
+            Grid.Column="0"
+            Background="#ffebebeb"
+            Margin="20"
+            BorderThickness="1"
+            Grid.Row="0"
+            Grid.ColumnSpan="2"
+            >
+        <DockPanel
+            
+           
+            >
+            <Label
+                Content="Kategória:"
+                FontSize="16"
+                Margin="5"
+                />
+            <ComboBox
+                Name="cb_kategoria"
+                Width="200"
+                Margin="5"
+                FontSize="16"
+                
+                />
+            <CheckBox
+                Content="Csak raktáron"
+                FontSize="16"
+                VerticalAlignment="Center"
+                Margin="5"
+                Checked="CheckBox_Checked"
+                />
+            <Button
+                Name="btn_frissites"
+                Margin="5"
+                Content="Frissités"
+                Width="200"
+                FontSize="16"
+                Click="btn_frissites_Click"
+                />
+            <Button
+                Name="btn_szures"
+                Margin="5"
+                Content="Szűrés alkalmazása"
+                Width="200"
+                FontSize="16"
+                Click="btn_szures_Click"
+                />
+        </DockPanel>
+    </Border>
+        <!--bal-->
+        <Border
+            Grid.Column="0"
+            Grid.Row="1"
+            Background="#ffebebeb"
+            Margin="20"
+            BorderThickness="1"
+            >
+        <StackPanel
+            
+            
+            >
+            <TextBlock
+                FontSize="24"
+                Text="Termékek"
+                />
+            <DataGrid x:Name="ProductsGrid"
+                              AutoGenerateColumns="False"
+                              CanUserAddRows="False"
+                              IsReadOnly="True"
+                              SelectionMode="Single"
+                              SelectionUnit="FullRow"
+                              SelectedCellsChanged="ProductsGrid_SelectedCellsChanged"
+                      >
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Id" Binding="{Binding id}" Width="60"/>
+                    <DataGridTextColumn Header="Név" Binding="{Binding name}" Width="*"/>
+                    <DataGridTextColumn Header="Ár" Binding="{Binding price}" Width="120"/>
+                    <DataGridTextColumn Header="Kategória" Binding="{Binding category}" Width="140"/>
+                    <DataGridCheckBoxColumn Header="Raktáron" Binding="{Binding inStock}" Width="120"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </StackPanel>
+        </Border>
+        <!--jobb-->
+        <Border
+            Grid.Column="1"
+            Grid.Row="1"
+            
+            Margin="20"
+            BorderThickness="1"
+            >
+            <StackPanel>
+                <TextBlock
+                    FontSize="24"
+                    Text="Szerkesztő"
+                    Margin="5"
+                    />
+                <Label
+                    Content="Név"
+                    FontSize="16"
+                    Margin="5"
+                    />
+                <TextBox
+                    Name="tb_nev"
+                    FontSize="15"
+                    BorderBrush="LightGray"
+                    />
+                <Label
+                    Content="Ár"
+                    FontSize="16"
+                    Margin="5"
+                    />
+                <TextBox
+                    Name="tb_ar"
+                    FontSize="15"
+                    BorderBrush="LightGray"
+                    />
+                <Label
+                    Content="Kategória"
+                    FontSize="16"
+                    Margin="5"
+                    />
+                <ComboBox
+                Name="cb_kategoria2"
+                Width="300"
+                Margin="5"
+                FontSize="16"
+                    />
+                <CheckBox
+                Content="Raktáron"
+                FontSize="16"
+                VerticalAlignment="Center"
+                Margin="5 5 5 20"
+                Checked="CheckBox_Checked"
+                />
+                <Button
+                    Name="btn_ujhozzaad"
+                    Margin="5"
+                    Content="Új hozzáadása"
+                    Width="300"
+                    FontSize="16"
+                    Click="btn_ujhozzaad_Click"
+                    />
+                <Button
+                    Name="btn_modositas"
+                    Margin="5"
+                    Content="Módosítás mentése"
+                    Width="300"
+                    FontSize="16"
+                    Click="btn_modositas_Click"
+                    />
+                <Button
+                    Name="btn_torles"
+                    Margin="5"
+                    Content="Törlés"
+                    Width="300"
+                    FontSize="16"
+                    Click="btn_torles_Click"
+                    />
+            </StackPanel>
+            
+        </Border>
+    </Grid>
+</Window>
